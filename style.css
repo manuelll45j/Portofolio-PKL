@@ -1,0 +1,323 @@
+/* RESET */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html,body { height: 100%; }
+
+/* GLOBAL */
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #ffffff; /* sesuai permintaan: putih */
+  color: #071A2B;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+.container { 
+  max-width: 1100px; 
+  margin: 0 auto; 
+  padding: 0 1rem;
+ }
+
+/* HEADER */
+header {
+  background-color: rgba(3,39,81,0.95); /* semi-transparent, tanpa backdrop-filter */
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(7, 26, 43, 0.08);
+  padding: 1rem 0;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  justify-content: space-between;
+}
+
+.logo {
+   font-weight: 600; 
+   font-size: 1.5rem; 
+   letter-spacing: 0.2px; 
+  }
+
+/* NAV */
+nav ul { 
+  list-style: none; 
+  display: flex; 
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+   }
+nav ul li a {
+  color: #fff; padding: 0.45rem 0.75rem; border-radius: 6px; display: inline-block; text-decoration: none;
+  transition: background .18s, transform .18s;
+  font-weight: 600; font-size: 0.95rem;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+}
+nav ul li a:hover, nav ul li a.active {
+   background: #0056ff;
+    transform: translateY(-1px);
+   }
+
+/* mobile menu toggle (hidden on desktop) */
+.menu-toggle { 
+  display: none; 
+  background: transparent;
+   border: none; 
+   color: #fff; 
+   font-size: 1.25rem; 
+  }
+
+/* SECTION generic */
+.section { 
+  margin: 1.6rem auto; 
+  padding: 1.4rem; 
+  border-radius: 10px; 
+  background: #FAFCFF; 
+  box-shadow: 0 8px 24px rgba(9,30,63,0.03); 
+  opacity: 0; 
+  transform: translateY(20px); 
+  transition: opacity .6s ease, transform .6s ease; }
+
+.section.show {
+   opacity: 1;
+    transform: translateY(0);
+   }
+
+.section-title {
+   text-align: center; 
+   color: #032751;
+    margin-bottom: 1rem; 
+    font-size: 1.25rem; }
+
+/* ABOUT */
+.about-container { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.8rem; padding: 1rem 1rem; }
+.profile-img { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 4px solid #0056ff; box-shadow: 0 6px 24px rgba(0,86,255,0.12); transition: transform .35s; }
+.profile-img:hover { transform: scale(1.05); }
+.hero-title { font-size: 1.6rem; color: #032751; }
+.hero-desc { max-width: 650px; text-align: center; color: #23374d; margin-top: 0.2rem; }
+
+/* SKILLS GRID (2 kolom x 3 baris di desktop) */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 0.9rem;
+  justify-items: center;
+  align-items: center;
+  padding: 0.6rem 0.4rem;
+}
+.skill {
+  width: 100%;
+  max-width: 420px;
+  background: linear-gradient(180deg,#0056ff,#003ca3);
+  color: #fff;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(3,39,81,0.08);
+}
+
+/* PROJECTS: grid dua kolom (kiri kanan) */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+/* Project card */
+.project-card { display: flex; gap: 1rem; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 6px 20px rgba(14,30,37,0.04); transition: transform .22s ease, box-shadow .22s ease; }
+.project-card:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(14,30,37,0.08); }
+
+.project-media { flex: 0 0 150px; display: flex; align-items: center; justify-content: center; background: linear-gradient(180deg,#f0f6ff,#eef4ff); }
+.project-thumb { width: 110px; height: 110px; object-fit: cover; border-radius: 8px; }
+
+.project-body { padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.project-title { font-size: 1.05rem; margin-bottom: 0; color: #032751; }
+.project-desc {
+  font-size: 0.95rem;
+  color: #23374d;
+  max-width: 340px; /* agar teks membungkus dan tidak menumpuk */
+  line-height: 1.4;
+  /* membatasi agar terlihat seperti 3 kata per baris pada ukuran normal */
+  word-break: break-word;
+}
+
+/* tombol project */
+.project-btn {
+  display: inline-block;
+  align-self: start;
+  margin-top: auto;
+  padding: 0.55rem 0.85rem;
+  background: linear-gradient(90deg,#ff7a59,#ff5e9e);
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(255,90,120,0.12);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.project-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(255,90,120,0.16); }
+/* ===== CONTACT SECTION ===== */
+.contact {
+  background-color: #fff;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 40px;
+  color: #222;
+}
+
+/* ================= CONTACT SECTION ================= */
+.contact {
+  background-color: #fff;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 40px;
+  color: #222;
+}
+
+/* GRID RAPIH & RESPONSIVE */
+.contact-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 45px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* Tambah jarak antara icon & teks */
+  background: #f8f9fa;
+  padding: 20px 28px;
+  border-radius: 18px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  width: 280px; /* Sedikit lebih lebar biar lega */
+}
+
+.contact-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.contact-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.contact-item h4 {
+  margin: 0;
+  color: #032751;
+  font-size: 1.05rem;
+}
+
+.contact-link {
+  display: block;
+  color: #0056ff;
+  text-decoration: none;
+  font-weight: 500;
+  word-break: break-all; /* Biar email panjang nggak nabrak */
+}
+
+.contact-link:hover {
+  text-decoration: underline;
+}
+
+/* RESPONSIVE MOBILE */
+@media (max-width: 768px) {
+  .contact-grid {
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .contact-item {
+    justify-content: flex-start;
+    text-align: left;
+    width: 90%;
+    margin: 0 auto;
+  }
+}
+
+/* ================= FOOTER ================= */
+.site-footer {
+  margin-top: 2rem;
+  background: #032751;
+  color: #fff;
+  padding: 1.5rem 0;
+  text-align: center; /* Tengahin semua teks */
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column; /* Tumpuk biar rapi di tengah */
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.footer-left p {
+  margin: 0;
+  color: #d9e6ff;
+  font-size: 0.95rem;
+}
+
+.design-credit {
+  font-size: 0.9rem;
+  color: #bcd4ff;
+}
+
+.footer-right {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .projects-grid { grid-template-columns: 1fr; }
+  .project-card { flex-direction: row; }
+  .skills-grid { grid-template-columns: repeat(2,1fr); }
+  contact-grid {
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .contact-item {
+    justify-content: center;
+    width: 90%;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .header-inner { gap: 0.5rem; padding: 0.6rem 0; }
+  nav ul { display: none; }
+  .menu-toggle { display: block; }
+  .skills-grid { grid-template-columns: 1fr; gap: 0.6rem; }
+  .profile-img { width: 130px; height: 130px; }
+  .project-media { display: none; } /* hide thumbnails on very small screens to save space */
+  .project-desc { max-width: 100%; }
+  .contact-grid { grid-template-columns: 1fr; gap: 0.6rem; }
+  .footer-inner { flex-direction: column; text-align: center; }
+}
